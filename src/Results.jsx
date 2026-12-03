@@ -7,13 +7,11 @@ export default function Results(props) {
     return (
       <div className="Results">
         <h2>{props.data.word}</h2>
-        <ul>
-          {props.data.meanings.map((meaning, index) => (
-            <div key={index}>
-              <Meaning meaning={meaning} />
-            </div>
-          ))}
-        </ul>
+        {props.data.meanings.map((meaning, index) => (
+          <div key={index}>
+            <Meaning meaning={meaning} />
+          </div>
+        ))}
       </div>
     );
   } else {
