@@ -23,9 +23,12 @@ export default function Pronunciation(props) {
   function displayIcon() {
     if (availableSound === audioUrl) {
       return (
-        <span className="material-symbols-outlined" onClick={playSound}>
-          volume_up
-        </span>
+        <div className="pronunciation-label">
+          <span className="material-symbols-outlined" onClick={playSound}>
+            volume_up
+          </span>
+          <span>UK</span>
+        </div>
       );
     } else {
       return null;
