@@ -11,7 +11,7 @@ export default function App() {
           <h2>Dictionary</h2>
         </header>
         <main>
-          <Dictionary />
+          <Dictionary defaultValue="amazon" />
         </main>
         <footer className="App-footer">
           <small>
