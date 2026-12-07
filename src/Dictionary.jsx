@@ -45,6 +45,7 @@ export default function Dictionary(props) {
             type="search"
             placeholder="Type an English word"
             onChange={handleKeywordChange}
+            defaultValue={props.defaultValue}
           />
           <input type="submit" value="Search" />
         </form>
