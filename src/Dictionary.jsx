@@ -22,10 +22,16 @@ export default function Dictionary(props) {
     search();
   }
 
-  function search() {
+  function handleHint(event) {
+    event.preventDefault();
+    setKeyword(event.target.value);
+    search(event.target.value);
+  }
+
+  function search(word = keyword) {
     //Documentation: https://www.shecodes.io/learn/apis/dictionary?_gl=1*9lljsy*_up*MQ..*_ga*NzczMzIyNTc1LjE3OTU5OTQxODY.*_ga_HB45F6ZNE6*czE3OTU5OTQxODUkbzEkZzEkdDE3OTU5OTQxODgkajU3JGwwJGgw
     let apiKey = "6a9deo698c10843af1d451t2df75b880";
-    let apiUrl = `https://api.shecodes.io/dictionary/v1/define?word=${keyword}&key=${apiKey}`;
+    let apiUrl = `https://api.shecodes.io/dictionary/v1/define?word=${word}&key=${apiKey}`;
     axios.get(apiUrl).then(handleResponse);
   }
 
@@ -45,15 +51,27 @@ export default function Dictionary(props) {
             type="search"
             placeholder="Type an English word"
             onChange={handleKeywordChange}
-            defaultValue={props.defaultValue}
+            value={keyword}
           />
           <input type="submit" value="Search" />
         </form>
-        <small className="hint"> i.e. artistic, whisper, lightning</small>
+        <small>
+          Try{" "}
+          <button type="button" value="artistic" onClick={handleHint}>
+            artistic
+          </button>{" "}
+          <button type="button" value="whisper" onClick={handleHint}>
+            whisper
+          </button>
+          <button type="button" value="lightning" onClick={handleHint}>
+            lightning
+          </button>
+        </small>
         <Results data={results} />
       </div>
     );
   } else {
+    ("loading");
     load();
   }
 }
