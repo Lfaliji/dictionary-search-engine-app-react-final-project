@@ -8,7 +8,8 @@ export default function App() {
       <div className="container">
         {" "}
         <header className="App-header">
-          <h2>Dictionary</h2>
+          <h1>Dictionary</h1>
+          <h2>What word would you like to explore?</h2>
         </header>
         <main>
           <Dictionary defaultValue="amazon" />

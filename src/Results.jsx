@@ -8,14 +8,22 @@ export default function Results(props) {
   if (props.data) {
     return (
       <div className="Results">
-        <h2>{props.data.word}</h2>
-        <p>{props.data.phonetic}</p>
-        <Pronunciation pronunciation={props.data.word} />
-        <AmericanPronunciation pronunciation={props.data.word} />
-        {props.data.meanings.map((meaning, index) => (
-          <div key={index}>
-            <Meaning meaning={meaning} />
+        <section>
+          <div className="section-phonetics">
+            <h2 className="section-phonetics-word">{props.data.word}</h2>
+            <p className="section-phonetics-transcription">
+              {props.data.phonetic}
+            </p>
           </div>
+          <div className="section-pronunciation">
+            <Pronunciation pronunciation={props.data.word} />
+            <AmericanPronunciation pronunciation={props.data.word} />
+          </div>
+        </section>
+        {props.data.meanings.map((meaning, index) => (
+          <section key={index}>
+            <Meaning meaning={meaning} />
+          </section>
         ))}
       </div>
     );

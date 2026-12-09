@@ -1,0 +1,24 @@
+.Meaning .meaning-class {
+  color: #888888;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.Meaning .meaning-definition {
+  color: #444444;
+  font-size: 16px;
+}
+
+.Meaning .meaning-definition::first-letter {
+  text-transform: capitalize;
+}
+
+.Meaning .meaning-example {
+  color: #777777;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.Meaning .meaning-example::first-letter {
+  text-transform: capitalize;
+}

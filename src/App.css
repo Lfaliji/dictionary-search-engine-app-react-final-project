@@ -1,7 +1,24 @@
-.App-header {
-  text-align: left;
+.App {
+  text-align: center;
 }
+
 .App-footer {
-  text-align: left;
-  margin: 30px 0;
+  font-size: 14px;
+  margin-bottom: 60px;
+  margin-top: 15px;
+}
+
+.App-footer a {
+  color: #707070;
+  transition: all 200ms ease-in;
+  font-weight: 500;
+}
+.App-footer a:hover {
+  color: #202020;
+  text-decoration: none;
+}
+
+.App .container {
+  max-width: 680px;
+  margin: 0 auto;
 }

@@ -46,27 +46,47 @@ export default function Dictionary(props) {
   if (loaded) {
     return (
       <div className="Dictionary">
-        <form onSubmit={handleSubmit}>
-          <input
-            type="search"
-            placeholder="Type an English word"
-            onChange={handleKeywordChange}
-            value={keyword}
-          />
-          <input type="submit" value="Search" />
-        </form>
+        <section className="section-search">
+          <form onSubmit={handleSubmit}>
+            <span className="material-symbols-outlined">search</span>
+            <input
+              className="search-bar"
+              type="search"
+              placeholder="Type an English word"
+              onChange={handleKeywordChange}
+              value={keyword}
+            />
+            <input className="search-button" type="submit" value="Search" />
+          </form>
+        </section>
         <small>
           Try{" "}
-          <button type="button" value="artistic" onClick={handleHint}>
+          <button
+            className="hint-button"
+            type="button"
+            value="artistic"
+            onClick={handleHint}
+          >
             artistic
           </button>{" "}
-          <button type="button" value="whisper" onClick={handleHint}>
+          <button
+            className="hint-button"
+            type="button"
+            value="whisper"
+            onClick={handleHint}
+          >
             whisper
           </button>
-          <button type="button" value="lightning" onClick={handleHint}>
+          <button
+            className="hint-button"
+            type="button"
+            value="lightning"
+            onClick={handleHint}
+          >
             lightning
           </button>
         </small>
+
         <Results data={results} />
       </div>
     );

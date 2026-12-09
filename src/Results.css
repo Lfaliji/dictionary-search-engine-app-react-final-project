@@ -1,3 +1,34 @@
 .Results {
   text-align: left;
 }
+
+.Results section {
+  background-color: white;
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.Results .section-phonetics {
+  text-align: left;
+}
+
+.Results .section-pronunciation {
+  display: flex;
+  gap: 10px;
+  transform: translateY(-15px);
+}
+
+.Results .section-phonetics-word {
+  font-size: 30px;
+  font-weight: 600;
+  color: #202020;
+}
+
+.Results .section-phonetics-transcription {
+  font-size: 14px;
+  font-weight: 400;
+  color: #777777;
+}
