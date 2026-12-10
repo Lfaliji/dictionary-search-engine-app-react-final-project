@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import axios from "axios";
 import Results from "./Results";
+import Images from "./Images";
 import "./Dictionary.css";
 
 export default function Dictionary(props) {
   const [keyword, setKeyword] = useState(props.defaultValue);
   const [results, setResults] = useState(null);
   const [loaded, setLoaded] = useState(false);
+  const [images, setImages] = useState(null);
 
   function handleKeywordChange(event) {
     setKeyword(event.target.value);
@@ -33,14 +35,28 @@ export default function Dictionary(props) {
     let apiKey = "6a9deo698c10843af1d451t2df75b880";
     let apiUrl = `https://api.shecodes.io/dictionary/v1/define?word=${word}&key=${apiKey}`;
     axios.get(apiUrl).then(handleResponse);
+
+    let imageApiKey = "59079778-479a20b66daf36f0569385f95";
+    let imageApiUrl = `https://pixabay.com/api/?key=${imageApiKey}&q=${word}&image_type=photo&per_page=9`;
+    axios.get(imageApiUrl).then(handleImageApiResponse);
   }
 
   function handleResponse(response) {
-    setResults({
-      word: response.data.word,
-      phonetic: response.data.phonetic,
-      meanings: response.data.meanings,
-    });
+    if (response.data.meanings) {
+      setResults({
+        word: response.data.word,
+        phonetic: response.data.phonetic,
+        meanings: response.data.meanings,
+      });
+    } else {
+      setResults(null);
+      setImages(null);
+      alert("🔍Oops! Word not found. Please enter a valid English word.");
+    }
+  }
+
+  function handleImageApiResponse(response) {
+    setImages(response.data.hits);
   }
 
   if (loaded) {
@@ -88,6 +104,7 @@ export default function Dictionary(props) {
         </small>
 
         <Results data={results} />
+        {results && <Images images={images} data={results.word} />}
       </div>
     );
   } else {

@@ -12,7 +12,7 @@ export default function App() {
           <h2>What word would you like to explore?</h2>
         </header>
         <main>
-          <Dictionary defaultValue="amazon" />
+          <Dictionary defaultValue="supernova" />
         </main>
         <footer className="App-footer">
           <small>
